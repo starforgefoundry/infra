@@ -4,6 +4,8 @@ metadata:
   name: frigate
 spec:
   interval: 1h
+  # matches the startup probe budget; a timeout mid-migration rolls back onto a newer DB schema
+  timeout: 20m
   chartRef:
     kind: OCIRepository
     name: frigate
