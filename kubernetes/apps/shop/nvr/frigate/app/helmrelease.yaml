@@ -30,7 +30,8 @@ spec:
           main:
             image:
               repository: ghcr.io/blakeblackshear/frigate
-              tag: '0.18.3'
+              # dev build until 0.19 ships; 0.18.3's VOD query stalls the API
+              tag: 55ef0b3@sha256:b2780a4dc9701d060c7a17d02a3533901a975c6851249f326f29258feb66ecf3
             env:
               TZ: America/Chicago
             envFrom:
