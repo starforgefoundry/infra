@@ -528,6 +528,10 @@ cameras:
       user: starforge
       password: '{FRIGATE_TAPO_PASSWORD}'
 
+# i915 VAAPI decode on this Skylake iGPU fails often, so decode on the CPU
+ffmpeg:
+  hwaccel_args: []
+
 record:
   enabled: true
   continuous:
