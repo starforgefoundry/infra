@@ -1,6 +1,14 @@
 locals {
   public_ingress_enabled = true
 
+  // Every HTTPRoute hostname under kubernetes/apps/vps, plus the vps Flux hook.
+  vps_hosts = toset([
+    "beszel.${local.domain}",
+    "fluxhook-vps.${local.domain}",
+    "orion.${local.domain}",
+    "wiki.${local.domain}",
+  ])
+
   dns_redirects = {
     waiver = {
       host   = "waiver.${local.domain}"
