@@ -3,3 +3,20 @@ kind: Kustomization
 
 resources:
   - ../../../../base/networking/envoy-gateway/config
+
+# Public DNS points VPS hostnames straight at the VPS, so uploads do not detour
+# through the shop uplink.
+patches:
+  - target:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: envoy-ingress
+    patch: |-
+      - op: add
+        path: /spec/provider/kubernetes/envoyService/patch
+        value:
+          type: StrategicMerge
+          value:
+            spec:
+              externalIPs:
+                - ${VPS_PUBLIC_IPV4}

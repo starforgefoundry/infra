@@ -29,6 +29,18 @@ resource "cloudflare_dns_record" "wildcard" {
   ttl     = 300
 }
 
+resource "cloudflare_dns_record" "vps" {
+  for_each = var.vps_hosts
+
+  zone_id = var.zone_id
+  name    = each.value
+  type    = "A"
+  content = var.vps_ipv4
+  comment = "Public ingress on vps-server. Managed by Tofu."
+  proxied = false
+  ttl     = 300
+}
+
 // The zone has one Redirect Rules entrypoint, so this owns every rule in it.
 resource "cloudflare_ruleset" "redirects" {
   zone_id = var.zone_id
