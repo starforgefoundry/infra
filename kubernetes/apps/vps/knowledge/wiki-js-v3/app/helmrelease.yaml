@@ -14,7 +14,7 @@ spec:
           main:
             image:
               repository: ghcr.io/requarks/wiki
-              tag: "3.8.1"
+              tag: "3.9.0"
             env:
               DB_HOST: wiki-js-v3-db-rw
               DB_PORT: "5432"
