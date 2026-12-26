@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/shop/nvr/frigate/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: nvr-frigate
     namespace: flux-system
   dependsOn:
     - name: envoy-gateway

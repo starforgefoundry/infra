@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/vps/knowledge/wiki-js-v3/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: knowledge-wiki-js-v3
     namespace: flux-system
   dependsOn:
     - name: envoy-gateway

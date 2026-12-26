@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/shop/printing/bambuddy/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: printing-bambuddy
     namespace: flux-system
   dependsOn:
     - name: envoy-gateway
