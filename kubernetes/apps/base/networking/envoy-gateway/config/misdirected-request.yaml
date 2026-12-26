@@ -17,9 +17,6 @@ kind: HTTPRoute
 metadata:
   name: misdirected-request
   namespace: networking
-  annotations:
-    # disable wildcard route from external-dns
-    external-dns.kubernetes.io/controller: none
 spec:
   parentRefs:
     - name: envoy-ingress

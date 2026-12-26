@@ -45,12 +45,6 @@ module "tailscale" {
   vault_uuid = local.vault_uuid
 }
 
-module "bind9_tsig" {
-  source = "../modules/bind9-tsig"
-
-  vault_uuid = local.vault_uuid
-}
-
 module "flux_webhooks" {
   source = "../modules/flux-webhooks"
 
