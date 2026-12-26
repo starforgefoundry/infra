@@ -33,6 +33,41 @@ resource "onepassword_item" "cf_cert_manager" {
   }
 }
 
+resource "cloudflare_account_token" "shop_ddns" {
+  account_id = var.account_id
+  name       = "shop UniFi DDNS"
+
+  policies = [
+    {
+      effect = "allow"
+      permission_groups = [
+        { id = "4755a26eedb94da69e1066d98aa820be" }, # DNS Write
+        { id = "c8fed203ed3043cba015a93ad1616f1f" }, # Zone Read
+      ]
+      resources = jsonencode({
+        "com.cloudflare.api.account.zone.${var.zone_id}" = "*"
+      })
+    }
+  ]
+}
+
+resource "onepassword_item" "cf_shop_ddns" {
+  vault    = var.vault_uuid
+  title    = "cf-shop-ddns"
+  category = "password"
+
+  section_map = {
+    "credentials" = {
+      field_map = {
+        "token" = {
+          type  = "CONCEALED"
+          value = cloudflare_account_token.shop_ddns.value
+        }
+      }
+    }
+  }
+}
+
 resource "cloudflare_account_token" "pages_deployment" {
   account_id = var.account_id
   name       = "Pages Deployment"
