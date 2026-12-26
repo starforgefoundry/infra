@@ -14,8 +14,8 @@ spec:
     - name: cert-manager
       namespace: networking
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: operators-plugin-barman-cloud
     namespace: flux-system
   path: ./kubernetes/apps/vps/operators/plugin-barman-cloud/app
   targetNamespace: operators

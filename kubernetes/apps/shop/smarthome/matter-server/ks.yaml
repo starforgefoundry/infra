@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/shop/smarthome/matter-server/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: smarthome-matter-server
     namespace: flux-system
   dependsOn:
     - name: miroir-config

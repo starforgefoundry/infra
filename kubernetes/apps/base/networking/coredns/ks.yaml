@@ -9,7 +9,7 @@ spec:
   timeout: 5m
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-networking-coredns
     namespace: flux-system
   path: ./kubernetes/apps/base/networking/coredns/app
