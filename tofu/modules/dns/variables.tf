@@ -2,8 +2,8 @@ variable "zone_id" {
   type = string
 }
 
-variable "public_ingress_ipv4" {
-  description = "Address the wildcard points at. Null leaves the wildcard out."
+variable "public_ingress_host" {
+  description = "Hostname the wildcard points at. Null leaves the wildcard out."
   type        = string
   default     = null
 }

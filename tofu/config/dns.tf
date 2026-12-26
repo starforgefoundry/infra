@@ -1,6 +1,9 @@
 locals {
   public_ingress_enabled = true
 
+  // The shop UniFi gateway owns this record through its Dynamic DNS client.
+  shop_ddns_host = "shop.${local.domain}"
+
   // Every HTTPRoute hostname under kubernetes/apps/vps, plus the vps Flux hook.
   vps_hosts = toset([
     "beszel.${local.domain}",

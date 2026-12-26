@@ -18,13 +18,13 @@ resource "cloudflare_dns_record" "redirect" {
 // Explicit records win over the wildcard, so anything managed outside Tofu
 // keeps resolving where it does today.
 resource "cloudflare_dns_record" "wildcard" {
-  count = var.public_ingress_ipv4 == null ? 0 : 1
+  count = var.public_ingress_host == null ? 0 : 1
 
   zone_id = var.zone_id
   name    = "*"
-  type    = "A"
-  content = var.public_ingress_ipv4
-  comment = "Public ingress via opwan. Managed by Tofu."
+  type    = "CNAME"
+  content = var.public_ingress_host
+  comment = "Public ingress on shop. Managed by Tofu."
   proxied = false
   ttl     = 300
 }

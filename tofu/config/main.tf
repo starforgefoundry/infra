@@ -13,7 +13,7 @@ module "dns" {
 
   zone_id             = local.zone_id
   redirects           = local.dns_redirects
-  public_ingress_ipv4 = local.public_ingress_enabled ? module.opwan.dfw_ipv4 : null
+  public_ingress_host = local.public_ingress_enabled ? local.shop_ddns_host : null
   vps_ipv4            = module.contabo.public_ipv4
   vps_hosts           = local.vps_hosts
 }
