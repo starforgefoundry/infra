@@ -38,15 +38,6 @@ spec:
                   failureThreshold: 3
               readiness: *probes
 
-    defaultPodOptions:
-      # Each virtual printer binds its own address on the node's printer VLAN
-      # (10.0.60.201, 10.0.60.202), and SSDP discovery only reaches slicers in
-      # that broadcast domain.
-      hostNetwork: true
-      dnsPolicy: ClusterFirstWithHostNet
-      nodeSelector:
-        kubernetes.io/hostname: shop-server
-
     service:
       main:
         controller: main

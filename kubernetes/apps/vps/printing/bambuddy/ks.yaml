@@ -4,7 +4,7 @@ metadata:
   name: bambuddy
 spec:
   interval: 1h
-  path: ./kubernetes/apps/shop/printing/bambuddy/app
+  path: ./kubernetes/apps/vps/printing/bambuddy/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

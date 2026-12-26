@@ -6,6 +6,7 @@ locals {
     "beszel.${local.domain}",
     "fluxhook-vps.${local.domain}",
     "orion.${local.domain}",
+    "print.${local.domain}",
     "wiki.${local.domain}",
   ])
 

@@ -2,8 +2,8 @@ This repository contains all of Starforge Makerspace's infrastructure defined in
 
 There are 2 machines used for hosting services:
 
-- Shop: On-premise server running Orion, Bambuddy, and any other services that are required to be local
-- VPS: Server on Contabo that hosts Orion and the public Wiki.
+- Shop: On-premise server running the services that are required to be local. It is the Tailscale subnet router for the shop LAN and the printer VLAN.
+- VPS: Server on Contabo that hosts Orion, Bambuddy, and the public Wiki. Bambuddy reaches the printers through the subnet router.
 
 VPS hostnames resolve to the VPS public IP, where the VPS `envoy-ingress` serves them directly. Tofu lists them in `tofu/config/dns.tf`.
 
