@@ -11,14 +11,8 @@ spec:
     name: nvr-frigate
     namespace: flux-system
   dependsOn:
-    - name: envoy-gateway
-      namespace: networking
-    - name: miroir-config
+    - name: miroir
       namespace: storage
-    - name: volsync
-      namespace: storage
-    - name: onepassword
-      namespace: secrets
     - name: intel-device-plugins
       namespace: operators
   components:

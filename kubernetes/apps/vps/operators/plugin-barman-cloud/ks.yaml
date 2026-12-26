@@ -9,10 +9,6 @@ spec:
   timeout: 10m
   prune: true
   wait: true
-  dependsOn:
-    - name: cloudnative-pg
-    - name: cert-manager
-      namespace: networking
   sourceRef:
     kind: ExternalArtifact
     name: operators-plugin-barman-cloud
