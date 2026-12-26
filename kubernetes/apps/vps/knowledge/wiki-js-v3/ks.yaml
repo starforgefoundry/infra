@@ -10,13 +10,4 @@ spec:
     kind: ExternalArtifact
     name: knowledge-wiki-js-v3
     namespace: flux-system
-  dependsOn:
-    - name: envoy-gateway
-      namespace: networking
-    - name: miroir-config
-      namespace: storage
-    - name: plugin-barman-cloud
-      namespace: operators
-    - name: onepassword
-      namespace: secrets
   targetNamespace: knowledge
