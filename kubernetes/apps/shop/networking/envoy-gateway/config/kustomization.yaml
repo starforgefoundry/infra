@@ -3,3 +3,19 @@ kind: Kustomization
 
 resources:
   - ../../../../base/networking/envoy-gateway/config
+
+# The UniFi gateway forwards public 80 and 443 to this address.
+patches:
+  - target:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: envoy-ingress
+    patch: |-
+      - op: add
+        path: /spec/provider/kubernetes/envoyService/patch
+        value:
+          type: StrategicMerge
+          value:
+            spec:
+              externalIPs:
+                - 10.0.10.206
