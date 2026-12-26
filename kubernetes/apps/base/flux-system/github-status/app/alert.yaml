@@ -17,6 +17,9 @@ spec:
       namespace: flux-system
     - kind: Kustomization
       name: "*"
+      namespace: knowledge
+    - kind: Kustomization
+      name: "*"
       namespace: monitoring
     - kind: Kustomization
       name: "*"
@@ -36,6 +39,9 @@ spec:
     - kind: Kustomization
       name: "*"
       namespace: smarthome
+    - kind: Kustomization
+      name: "*"
+      namespace: starforge
     - kind: Kustomization
       name: "*"
       namespace: storage
