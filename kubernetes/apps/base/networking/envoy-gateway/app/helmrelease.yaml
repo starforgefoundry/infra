@@ -34,9 +34,6 @@ spec:
           kubernetes:
             deploy:
               type: GatewayNamespace
-        extensionApis:
-          # required for the DynamicResolver Backend on the vps cluster
-          enableBackend: true
     deployment:
       # the controller reads envoy-gateway-config only at startup
       annotations:

@@ -2,12 +2,6 @@ module "contabo" {
   source = "../modules/contabo"
 }
 
-module "opwan" {
-  source = "../modules/opwan"
-
-  vault_uuid = local.vault_uuid
-}
-
 module "dns" {
   source = "../modules/dns"
 
