@@ -1,0 +1,117 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: orion-farm
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: orion-farm
+  values:
+    controllers:
+      main:
+        replicas: 0
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: 'true'
+        containers:
+          main:
+            image:
+              repository: ghcr.io/starforgefoundry/orion-farm
+              tag: 0.1.0
+            env:
+              DATABASE_URL: postgres://orionfarm@orion-db-rw:5432/orion?search_path=farm&sslmode=require
+              PGPASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: orionfarm-password
+                    key: password
+              SERVICE_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: orion-farm
+                    key: SERVICE_TOKEN
+              PRINTERS_FILE: /config/printers.json
+              PRINTER_CA_FILE: /config/ca.pem
+              DATA_DIR: /data
+              FILES_DIR: /files
+              MODE_LOCK: observe
+              PUBLIC_LISTEN: 127.0.0.1:8081
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: [ALL]
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8080
+                  periodSeconds: 10
+                  failureThreshold: 3
+              readiness: *probes
+
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 8080
+
+    networkpolicies:
+      main:
+        controller: main
+        policyTypes: [Ingress, Egress]
+        rules:
+          ingress: []
+          egress:
+            - to:
+                - namespaceSelector:
+                    matchLabels:
+                      kubernetes.io/metadata.name: kube-system
+              ports:
+                - { protocol: UDP, port: 53 }
+                - { protocol: TCP, port: 53 }
+            - to:
+                - podSelector:
+                    matchLabels:
+                      cnpg.io/cluster: orion-db
+              ports:
+                - { protocol: TCP, port: 5432 }
+            - ports:
+                - { protocol: TCP, port: 8883 }
+                - { protocol: TCP, port: 443 }
+
+    persistence:
+      data:
+        existingClaim: orion-farm-data
+        globalMounts:
+          - path: /data
+      files:
+        type: emptyDir
+        globalMounts:
+          - path: /files
+            readOnly: true
+      config:
+        type: secret
+        name: orion-farm
+        globalMounts:
+          - path: /config
+            readOnly: true

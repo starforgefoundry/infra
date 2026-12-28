@@ -5,3 +5,4 @@ namespace: starforge
 resources:
   - namespace.yaml
   - orion/ks.yaml
+  - orion-farm/ks.yaml

@@ -1,0 +1,31 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: orionfarm
+spec:
+  cluster:
+    name: orion-db
+  name: orionfarm
+  login: true
+  connectionLimit: 20
+  password:
+    mode: generate
+
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: orion
+spec:
+  cluster:
+    name: orion-db
+  name: orion
+  owner: orion
+  databaseReclaimPolicy: retain
+  permissions:
+    connect:
+      - name: orionfarm
+  schemas:
+    - name: farm
+      owner: orionfarm

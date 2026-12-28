@@ -16,6 +16,10 @@
       "automerge": true,
       "automergeType": "pr"
     },
+    {
+      "matchPackageNames": ["ghcr.io/starforgefoundry/orion-farm"],
+      "enabled": false
+    },
 
     // Groups
     {
