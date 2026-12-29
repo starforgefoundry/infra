@@ -1,0 +1,21 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: autoplate
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/vps/starforge/autoplate/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: starforge-autoplate
+    namespace: flux-system
+  components:
+    - ../../../../../components/volsync
+  postBuild:
+    substitute:
+      APP: autoplate
+      VOLSYNC_CLAIM: autoplate-data
+      VOLSYNC_UID: '10001'
+      VOLSYNC_GID: '10001'
+  targetNamespace: starforge
