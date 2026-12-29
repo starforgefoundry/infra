@@ -23,6 +23,7 @@ spec:
               TZ: America/Chicago
               MODEL_NAME: openrouter/deepseek/deepseek-v4.1-flash-1214
               MODEL_KEY_FILE: /secrets/OPENROUTER_API_KEY
+              MODEL_HOSTS: crusoe/fp8,primeintellect,fireworks
               JOB_PARALLEL: '2'
               WEB_TRUSTED_PROXIES: 10.42.0.0/16
               OIDC_NAME: Google
