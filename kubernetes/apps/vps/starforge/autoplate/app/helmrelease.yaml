@@ -25,6 +25,11 @@ spec:
               MODEL_KEY_FILE: /secrets/OPENROUTER_API_KEY
               JOB_PARALLEL: '2'
               WEB_TRUSTED_PROXIES: 10.42.0.0/16
+              OIDC_NAME: Google
+              OIDC_ISSUER: https://accounts.google.com
+              OIDC_PUBLIC_URL: https://autoplate.starforgefoundry.com
+              OIDC_CLIENT_ID_FILE: /secrets/GOOGLE_CLIENT_ID
+              OIDC_CLIENT_SECRET_FILE: /secrets/GOOGLE_CLIENT_SECRET
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
