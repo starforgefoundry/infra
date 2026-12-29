@@ -6,6 +6,7 @@ locals {
 
   // Every HTTPRoute hostname under kubernetes/apps/vps, plus the vps Flux hook.
   vps_hosts = toset([
+    "autoplate.${local.domain}",
     "beszel.${local.domain}",
     "fluxhook-vps.${local.domain}",
     "orion.${local.domain}",

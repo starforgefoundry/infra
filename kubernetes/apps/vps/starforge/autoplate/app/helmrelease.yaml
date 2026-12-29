@@ -68,6 +68,18 @@ spec:
           http:
             port: 3000
 
+    route:
+      main:
+        parentRefs:
+          - name: envoy-ingress
+            namespace: networking
+        hostnames:
+          - autoplate.starforgefoundry.com
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: 3000
+
     persistence:
       data:
         existingClaim: autoplate-data
