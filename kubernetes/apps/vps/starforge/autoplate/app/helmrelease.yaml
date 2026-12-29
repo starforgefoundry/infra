@@ -18,7 +18,7 @@ spec:
           main:
             image:
               repository: ghcr.io/starforgefoundry/autoplate
-              tag: v0.1.0
+              tag: v0.2.0
             env:
               TZ: America/Chicago
               MODEL_NAME: openrouter/deepseek/deepseek-v4.1-flash-1214
@@ -31,6 +31,7 @@ spec:
               OIDC_PUBLIC_URL: https://autoplate.starforgefoundry.com
               OIDC_CLIENT_ID_FILE: /secrets/GOOGLE_CLIENT_ID
               OIDC_CLIENT_SECRET_FILE: /secrets/GOOGLE_CLIENT_SECRET
+              OIDC_SIGN_UP: 'true'
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
