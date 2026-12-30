@@ -18,7 +18,7 @@ spec:
           main:
             image:
               repository: ghcr.io/starforgefoundry/autoplate
-              tag: v0.3.0
+              tag: v0.4.0
             env:
               TZ: America/Chicago
               MODEL_NAME: openrouter/deepseek/deepseek-v4.1-flash-1214
