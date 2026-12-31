@@ -8,6 +8,7 @@ locals {
   vps_hosts = toset([
     "autoplate.${local.domain}",
     "beszel.${local.domain}",
+    "farm.${local.domain}",
     "fluxhook-vps.${local.domain}",
     "orion.${local.domain}",
     "print.${local.domain}",
