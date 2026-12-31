@@ -10,7 +10,7 @@ spec:
   values:
     controllers:
       main:
-        replicas: 0
+        replicas: 1
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: 'true'
@@ -35,7 +35,6 @@ spec:
               PRINTER_CA_FILE: /config/ca.pem
               DATA_DIR: /data
               FILES_DIR: /files
-              MODE_LOCK: observe
               PUBLIC_URL: https://farm.starforgefoundry.com
               STREAM_ORIGINS: https://orion.starforgefoundry.com
               CLIENT_ADDRESS_HEADER: X-Forwarded-For

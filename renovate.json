@@ -20,6 +20,10 @@
       "matchPackageNames": ["ghcr.io/starforgefoundry/orion-farm"],
       "enabled": false
     },
+    {
+      "matchFileNames": ["kubernetes/apps/vps/printing/bambuddy/**"],
+      "enabled": false
+    },
 
     // Groups
     {
