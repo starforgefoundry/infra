@@ -18,7 +18,7 @@ spec:
           main:
             image:
               repository: ghcr.io/starforgefoundry/orion-farm
-              tag: 0.1.0
+              tag: 0.2.0
             env:
               DATABASE_URL: postgres://orionfarm@orion-db-rw:5432/orion?search_path=farm&sslmode=require
               PGPASSWORD:
