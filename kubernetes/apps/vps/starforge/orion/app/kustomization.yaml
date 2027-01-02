@@ -8,3 +8,4 @@ resources:
   - postgres.yaml
   - backup.yaml
   - helmrelease.yaml
+  - backendtrafficpolicy.yaml

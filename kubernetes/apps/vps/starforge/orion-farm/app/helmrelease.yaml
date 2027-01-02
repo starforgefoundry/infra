@@ -36,7 +36,10 @@ spec:
               DATA_DIR: /data
               FILES_DIR: /files
               MODE_LOCK: observe
-              PUBLIC_LISTEN: 127.0.0.1:8081
+              PUBLIC_URL: https://farm.starforgefoundry.com
+              STREAM_ORIGINS: https://orion.starforgefoundry.com
+              CLIENT_ADDRESS_HEADER: X-Forwarded-For
+              GO2RTC_PATH: /usr/local/bin/go2rtc
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -45,9 +48,9 @@ spec:
             resources:
               requests:
                 cpu: 50m
-                memory: 128Mi
+                memory: 256Mi
               limits:
-                memory: 512Mi
+                memory: 1Gi
             probes:
               liveness: &probes
                 enabled: true
@@ -73,14 +76,47 @@ spec:
         controller: main
         ports:
           http:
+            primary: true
             port: 8080
+          public:
+            port: 8081
+
+    route:
+      main:
+        parentRefs:
+          - name: envoy-ingress
+            namespace: networking
+        hostnames:
+          - farm.starforgefoundry.com
+        rules:
+          - matches:
+              - path: { type: PathPrefix, value: /stream/v1 }
+              - path: { type: PathPrefix, value: /button/v1 }
+            backendRefs:
+              - identifier: main
+                port: 8081
 
     networkpolicies:
       main:
         controller: main
         policyTypes: [Ingress, Egress]
         rules:
-          ingress: []
+          ingress:
+            - from:
+                - podSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: orion
+              ports:
+                - { protocol: TCP, port: 8080 }
+            - from:
+                - namespaceSelector:
+                    matchLabels:
+                      kubernetes.io/metadata.name: networking
+                  podSelector:
+                    matchLabels:
+                      gateway.envoyproxy.io/owning-gateway-name: envoy-ingress
+              ports:
+                - { protocol: TCP, port: 8081 }
           egress:
             - to:
                 - namespaceSelector:
@@ -95,8 +131,17 @@ spec:
                       cnpg.io/cluster: orion-db
               ports:
                 - { protocol: TCP, port: 5432 }
-            - ports:
+            - to:
+                - ipBlock:
+                    cidr: 10.0.60.0/24
+              # https://wiki.bambulab.com/en/general/printer-network-ports
+              ports:
                 - { protocol: TCP, port: 8883 }
+                - { protocol: TCP, port: 990 }
+                - { protocol: TCP, port: 50000, endPort: 50100 }
+                - { protocol: TCP, port: 6000 }
+                - { protocol: TCP, port: 322 }
+            - ports:
                 - { protocol: TCP, port: 443 }
 
     persistence:
@@ -105,9 +150,10 @@ spec:
         globalMounts:
           - path: /data
       files:
-        type: emptyDir
+        existingClaim: orion-data
         globalMounts:
           - path: /files
+            subPath: print-plates
             readOnly: true
       config:
         type: secret

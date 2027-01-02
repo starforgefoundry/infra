@@ -40,6 +40,12 @@ spec:
               BODY_SIZE_LIMIT: 1G
               PUBLIC_PRINT_REQUEST_EMAIL: 3dprint@starforgefoundry.com
               SQUARE_URL: https://connect.squareup.com
+              FARM_URL: http://orion-farm:8080
+              FARM_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: orion-farm
+                    key: SERVICE_TOKEN
             envFrom:
               - secretRef:
                   name: orion

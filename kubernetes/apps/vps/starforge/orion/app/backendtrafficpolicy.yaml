@@ -1,0 +1,27 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: orion-plugin-sign-in
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: orion
+  mergeType: StrategicMerge
+  rateLimit:
+    local:
+      rules:
+        - clientSelectors:
+            - path:
+                type: Exact
+                value: /api/farm/v1/device/authorization
+          limit:
+            requests: 10
+            unit: Minute
+        - clientSelectors:
+            - path:
+                type: Exact
+                value: /api/farm/v1/device/token
+          limit:
+            requests: 120
+            unit: Minute
