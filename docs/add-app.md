@@ -1,6 +1,6 @@
 # Host a new app
 
-Use this for an app that has a container image. The result is `https://<host>.starforgefoundry.com`, with a certificate and a nightly backup. `<app>` is the name of the app, and `<host>` is the name in the address. They can be different, as in `bambuddy` and `print`.
+Use this for an app that has a container image. The result is `https://<host>.starforgefoundry.com`, with a certificate and a nightly backup. `<app>` is the name of the app, and `<host>` is the name in the address. They can be different, as in `orion-farm` and `farm`.
 
 ## 1. Decide
 
@@ -9,7 +9,7 @@ Ask the person for each answer:
 - Is there a Starforge app that does this job already? See [system-map.md](https://github.com/starforgefoundry/staff/blob/main/docs/system-map.md#apps).
 - Who can open it? The address is public on the internet. The app must have its own sign-in.
 - Does it need the shop network, for cameras or USB devices? Then it goes on `shop`. All other apps go on `vps`.
-- Which group does it go in? Use a group that exists, such as `starforge` or `printing`, if one fits.
+- Which group does it go in? Use a group that exists, such as `starforge` or `knowledge`, if one fits.
 
 Ask the IT owner before you put an app on `shop`, or an app that needs a Postgres database.
 
@@ -26,7 +26,7 @@ Ask the IT owner before you put an app on `shop`, or an app that needs a Postgre
    - `targetNamespace`: `<group>`
 3. In `app/`, replace `beszel` with `<app>` and `namespace: monitoring` with `namespace: <group>`.
 4. In `app/helmrelease.yaml`, set the image, a fixed version `tag`, the port in both places, the settings, the volume path, the memory limit and the `hostnames` entry with `<host>`. In `app/pvc.yaml`, set the volume size. Get each value from the documentation of the app.
-5. If the container does not run as user 1000, set its user in both `securityContext` blocks. Put the same number in `VOLSYNC_UID` and `VOLSYNC_GID` in `ks.yaml`, or the backup cannot read the files. For a container that must run as root, remove both `securityContext` blocks and use `'0'`, as `bambuddy` does.
+5. If the container does not run as user 1000, set its user in both `securityContext` blocks. Put the same number in `VOLSYNC_UID` and `VOLSYNC_GID` in `ks.yaml`, or the backup cannot read the files. For a container that must run as root, remove both `securityContext` blocks and use `'0'`.
 6. Add `<app>/ks.yaml` to `kubernetes/apps/vps/<group>/kustomization.yaml`.
 7. If the app needs a password or a key, add an `externalsecret.yaml` with [secrets.md](secrets.md#add-a-new-secret).
 

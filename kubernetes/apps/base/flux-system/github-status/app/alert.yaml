@@ -32,9 +32,6 @@ spec:
       namespace: operators
     - kind: Kustomization
       name: "*"
-      namespace: printing
-    - kind: Kustomization
-      name: "*"
       namespace: secrets
     - kind: Kustomization
       name: "*"
