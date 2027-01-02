@@ -7,10 +7,10 @@ Each app has a folder in `infra`: `kubernetes/apps/<vps or shop>/<group>/<app>/a
 | App | How to release | What puts it on the server |
 | --- | --- | --- |
 | Orion | Merge the pull request `chore(main): release …` in `orion` | Automatic. A bot commits the new version to `infra` |
-| Bambuddy | Usually automatic. A daily job in `bambuddy` follows the upstream project. If the job fails, tell the IT owner | Automatic, by the same bot |
+| Bambuddy | Do not release it. It has `replicas: 0`, and it is the way back from orion-farm | none |
 | fuckmesh | Merge to `main` in `fuckmesh` | Automatic, to Cloudflare |
 | autoplate | Merge the pull request `chore(main): release …` in `autoplate` | **By hand.** Change `tag` in its `helmrelease.yaml` to the new version, with the `v` |
-| orion-farm | Do not release it. It is a test with `replicas: 0` | none |
+| orion-farm | Merge the pull request `chore(main): release …` in `orion-farm`. Do this when no plate starts, because the restart stops a file transfer | Automatic, by the same bot |
 
 For Orion, wait about 10 minutes after the merge. Then look for the commit `chore(orion): update image to …` in `infra`. If it is not there, read the workflow run in `orion`.
 
