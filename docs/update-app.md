@@ -7,7 +7,6 @@ Each app has a folder in `infra`: `kubernetes/apps/<vps or shop>/<group>/<app>/a
 | App | How to release | What puts it on the server |
 | --- | --- | --- |
 | Orion | Merge the pull request `chore(main): release …` in `orion` | Automatic. A bot commits the new version to `infra` |
-| Bambuddy | Do not release it. It has `replicas: 0`, and it is the way back from orion-farm | none |
 | fuckmesh | Merge to `main` in `fuckmesh` | Automatic, to Cloudflare |
 | autoplate | Merge the pull request `chore(main): release …` in `autoplate` | **By hand.** Change `tag` in its `helmrelease.yaml` to the new version, with the `v` |
 | orion-farm | Merge the pull request `chore(main): release …` in `orion-farm`. Do this when no plate starts, because the restart stops a file transfer | Automatic, by the same bot |
@@ -42,7 +41,7 @@ The [Renovate dashboard](https://github.com/starforgefoundry/infra/issues/116) s
 1. Find the last good version:
 
    ```bash
-   git log --oneline -5 origin/main -- kubernetes/apps/vps/printing/bambuddy
+   git log --oneline -5 origin/main -- kubernetes/apps/vps/starforge/autoplate
    ```
 
 2. Read the table below.
@@ -51,6 +50,6 @@ The [Renovate dashboard](https://github.com/starforgefoundry/infra/issues/116) s
 | App | Can you go back? |
 | --- | --- |
 | Beszel, autoplate, Matter | Usually yes |
-| Orion, Bambuddy, wiki, Frigate, Home Assistant | Ask the IT owner first. The new version can change the database when it starts, and the old version then cannot read it |
+| Orion, orion-farm, wiki, Frigate, Home Assistant | Ask the IT owner first. The new version can change the database when it starts, and the old version then cannot read it |
 
 After you undo an update from Renovate, tell the IT owner. Renovate can install the same version again.
