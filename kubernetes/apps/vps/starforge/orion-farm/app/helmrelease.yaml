@@ -31,7 +31,6 @@ spec:
                   secretKeyRef:
                     name: orion-farm
                     key: SERVICE_TOKEN
-              PRINTERS_FILE: /config/printers.json
               PRINTER_CA_FILE: /config/ca.pem
               DATA_DIR: /data
               FILES_DIR: /files
