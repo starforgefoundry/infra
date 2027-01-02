@@ -136,6 +136,8 @@ spec:
               ports:
                 - { protocol: TCP, port: 8883 }
                 - { protocol: TCP, port: 990 }
+                # P1S printers send files on the ports from 2024, which the page does not have.
+                - { protocol: TCP, port: 2024, endPort: 2050 }
                 - { protocol: TCP, port: 50000, endPort: 50100 }
                 - { protocol: TCP, port: 6000 }
                 - { protocol: TCP, port: 322 }
